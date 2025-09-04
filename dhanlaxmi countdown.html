@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Countdown</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      color: #333;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* 🎂 Cake container */
+    .cake {
+      position: relative;
+      width: 220px;
+      height: 180px;
+      background: #ffb347;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    /* 🍫 Layers */
+    .layer {
+      position: absolute;
+      width: 100%;
+      height: 50px;
+      background: #d2691e;
+    }
+    .layer:nth-child(1) { bottom: 0; }
+    .layer:nth-child(2) { bottom: 50px; background: #ffb347; }
+    .layer:nth-child(3) { bottom: 100px; background: #d2691e; }
+
+    /* 🍦 Icing */
+    .icing {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 30px;
+      background: pink;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* 🕯️ Candle */
+    .candle {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 60px;
+      background: white;
+      border-radius: 5px;
+    }
+    .flame {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: orange;
+      border-radius: 50%;
+      box-shadow: 0 0 25px 8px yellow;
+      animation: flicker 0.3s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); opacity: 1; }
+      50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+
+    /* 🎊 Sprinkles */
+    .sprinkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: red;
+    }
+    .sprinkle:nth-child(1) { top: 10px; left: 20px; background: yellow; }
+    .sprinkle:nth-child(2) { top: 15px; left: 60px; background: blue; }
+    .sprinkle:nth-child(3) { top: 8px; left: 120px; background: green; }
+    .sprinkle:nth-child(4) { top: 12px; left: 180px; background: purple; }
+
+    /* Countdown (outside cake) */
+    #countdown {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Birthday Countdown for Dhanlaxmi 🎉</h1>
+
+  <div class="cake">
+    <div class="icing">
+      <div class="sprinkle"></div>
+      <div class="sprinkle"></div>
+      <div class="sprinkle"></div>
+      <div class="sprinkle"></div>
+    </div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="candle"></div>
+    <div class="flame"></div>
+  </div>
+
+  <!-- Countdown appears here -->
+  <div id="countdown">Loading...</div>
+
+  <script>
+    // 🎯 Target Birthday: 22 September 2025
+    const birthday = new Date("Sep 22, 2025 00:00:00").getTime();
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = birthday - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "🎂 Happy Birthday Dhanlaxmi! 🎂";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
